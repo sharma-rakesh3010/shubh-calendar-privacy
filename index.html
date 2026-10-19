@@ -159,7 +159,7 @@
     <header class="hero">
         <h1>Shubh Calendar Privacy Policy</h1>
         <p><strong>Developed by Workbox Pro Apps</strong></p>
-        <p>Last Updated: September 18, 2026</p>
+        <p>Last Updated: October 19, 2026</p>
     </header>
 
 
@@ -175,11 +175,13 @@
         </p>
 
         <p>
-            Shubh Calendar is designed with a privacy-first approach.
-            The app does not require you to create an account or sign in,
-            does not ask for your name, phone number, or email address,
-            and does not operate an app-specific backend server to collect
-            or store your personal data.
+            Shubh Calendar does not require an account or sign-in and does not
+            ask you to provide your name, phone number, or email address.
+            The reviewed app implementation does not contain an app-specific
+            backend service for storing your reminders or special-day records.
+            Integrated third-party SDKs, however, may process technical,
+            diagnostic, advertising, analytics, and messaging information as
+            described below.
         </p>
 
         <p>
@@ -233,11 +235,11 @@
         </p>
 
         <p>
-            Android backup rules are configured to exclude these local
-            databases and SharedPreferences from automatic backup.
-            Your locally stored app data is therefore not automatically
-            uploaded by Shubh Calendar to Google Drive or an app-specific
-            cloud server.
+            The app's Android backup rules are configured to exclude its
+            local databases and SharedPreferences from the app's configured
+            Android backup and device-transfer paths. Backup behavior can vary
+            by Android version and device configuration; this statement does
+            not mean that third-party SDKs process no information.
         </p>
 
         <p>
@@ -299,9 +301,14 @@
         </ul>
 
         <p>
-            Shubh Calendar does not access your personal device calendar
-            provider and does not transmit your reminder titles, notes,
-            or alarm details to an app-specific server.
+            The reviewed implementation does not access your personal device
+            calendar provider. Reminder titles, notes, and alarm details are
+            stored locally, and the reviewed app-controlled analytics and
+            performance calls do not intentionally send those fields to an
+            app-specific server. Diagnostic SDKs may receive exception details
+            when an error is recorded, so the app cannot guarantee that every
+            technical diagnostic will always be free of dynamically included
+            information.
         </p>
     </section>
 
@@ -331,9 +338,16 @@
         </ul>
 
         <p>
-            Shubh Calendar does not intentionally send reminder titles,
-            descriptions, personal notes, email addresses, phone numbers,
-            or user-entered search text to Firebase Analytics.
+            In the reviewed app-controlled Analytics event calls, Shubh Calendar
+            does not intentionally send reminder titles, descriptions, personal
+            notes, email addresses, phone numbers, or user-entered search text.
+            Events may include feature interactions, festival or devotional
+            metadata, notification settings, categories, counts, language,
+            theme, app state, and technical error information. The error helper
+            records an exception class name rather than its raw message; the
+            helper had no active call sites in the reviewed source. Google
+            Analytics SDKs may also collect certain technical information as
+            described in Google's documentation.
         </p>
 
         <p>
@@ -362,8 +376,13 @@
         </p>
 
         <p>
-            Crash reports are not intended to contain your personal identity,
-            reminder contents, personal notes, or contact information.
+            The app does not intentionally add reminder titles, personal notes,
+            or contact details as Crashlytics custom fields. However, recorded
+            exception objects can include exception messages, stack traces,
+            and nested causes; if an underlying exception contains dynamic
+            content, that content may be included in diagnostic reports. We
+            cannot guarantee that every report will be free of user-derived
+            information.
         </p>
     </section>
 
@@ -386,8 +405,12 @@
         </p>
 
         <p>
-            Shubh Calendar does not intentionally attach personal information,
-            user-entered text, or reminder contents to performance traces.
+            The reviewed performance traces use technical metadata such as
+            operation or repository names, years, item counts, cache details,
+            and backup or restore operation information. They do not
+            intentionally attach reminder titles, notes, or other user-entered
+            text. Firebase may also collect technical information according to
+            its SDK behavior and configuration.
         </p>
     </section>
 
@@ -406,11 +429,12 @@
         <ul>
             <li>
                 <strong>How ads are served:</strong>
-                Shubh Calendar initiates ad requests through the Google
-                Mobile Ads SDK using standard ad requests. The app itself
-                does not collect, store, or transmit your Advertising ID,
-                GPS location, or personal user profile to an app-specific
-                advertising server.
+                Shubh Calendar uses the Google Mobile Ads SDK to request ads.
+                The app does not maintain an app-specific advertising server
+                or intentionally send a personal profile to one. This does
+                not prevent Google or its advertising partners from processing
+                information needed for ad delivery, measurement, fraud
+                prevention, security, and legal compliance.
             </li>
 
             <li>
@@ -423,10 +447,13 @@
 
             <li>
                 <strong>Ad preferences and consent:</strong>
-                Where applicable, Google consent-management mechanisms may
-                be used to manage advertising consent and privacy choices.
-                You can also manage or reset your Android Advertising ID and
-                advertising preferences using the relevant Google/Android
+                The app integrates Google's User Messaging Platform (UMP) to
+                request and manage consent information and, where required,
+                display a consent form or privacy-options form. Banner and
+                rewarded-ad requests are gated by the app's consent-availability
+                checks. The choices and forms shown can depend on your region,
+                applicable requirements, and Google's consent state. You can
+                also manage advertising settings through your Android/Google
                 device settings.
             </li>
 
@@ -472,9 +499,8 @@
 
 
     <!-- 8 -->
-    <!-- 9 -->
     <section class="card">
-        <h2>9. Backup and Restore</h2>
+        <h2>8. Backup and Restore</h2>
 
         <p>
             Shubh Calendar includes a manual Backup and Restore feature
@@ -497,14 +523,22 @@
 
             <li>
                 <strong>Content:</strong>
-                The exported JSON backup contains saved reminder and
-                special-day information supported by the backup feature.
+                The exported JSON backup contains the reminder and special-day
+                records supported by the feature. Depending on the saved
+                record, this may include titles, descriptions or notes, dates,
+                times, recurrence settings, categories, and Hindu-calendar
+                criteria, together with backup-format metadata such as a
+                version and export timestamp.
             </li>
 
             <li>
-                <strong>No automatic cloud synchronization:</strong>
-                Shubh Calendar does not automatically upload or synchronize
-                your backup file to an app-specific server.
+                <strong>No app-specific upload:</strong>
+                The reviewed backup flow lets you choose a destination through
+                Android's Storage Access Framework and does not upload the
+                exported file to an app-specific backend. If you choose a
+                cloud-backed destination, that provider's own terms and
+                privacy practices apply. The backup does not include the
+                app's general SharedPreferences or temporary ad-free state.
             </li>
         </ul>
 
@@ -516,9 +550,9 @@
     </section>
 
 
-    <!-- 10 -->
+    <!-- 9 -->
     <section class="card">
-        <h2>10. Firebase Cloud Messaging and In-App Messaging</h2>
+        <h2>9. Firebase Cloud Messaging and In-App Messaging</h2>
 
         <h3>Firebase Cloud Messaging</h3>
 
@@ -528,37 +562,48 @@
         </p>
 
         <p>
-            The app may use Firebase-managed installation and messaging
-            identifiers required for notification delivery. Shubh Calendar
-            does not upload your name, email address, phone number, reminder
-            contents, or personal notes to an app-specific server for FCM.
+            Firebase may process installation and messaging identifiers needed
+            to deliver messages. The app automatically subscribes installations
+            to the general FCM topic <code>shubhcalendar_all</code>. The reviewed
+            implementation does not upload the FCM token to an app-specific
+            backend. This does not mean Firebase itself receives no delivery
+            information; Firebase/Google processes information as part of its
+            messaging service.
         </p>
 
         <p>
-            The application may subscribe users to general notification
-            topics used for Shubh Calendar notifications. Notification
-            delivery is handled by Firebase/Google infrastructure.
+            Incoming message payloads can contain notification fields such as
+            title, body, detail title/body, notification ID, type, timestamp,
+            and image URL. Depending on the payload and handling path, selected
+            fields may be displayed in a notification and stored in the app's
+            local notification history. These fields are not thereby uploaded
+            to an app-specific backend by the reviewed notification handler.
         </p>
 
         <h3>Firebase In-App Messaging</h3>
 
         <p>
-            Shubh Calendar may use Firebase In-App Messaging to display
-            contextual messages while the app is being used.
+            The project includes the Firebase In-App Messaging SDK dependency.
+            The reviewed app source did not show explicit calls to configure
+            or trigger in-app messages. Whether messages are configured or
+            displayed can also depend on Firebase Console campaign settings
+            and SDK behavior; we therefore do not claim that this SDK is
+            necessarily inactive in every configuration.
         </p>
 
         <p>
-            Messaging may use Firebase Analytics information and relevant
-            application properties, such as language, app engagement,
-            advertising-related state, or other non-personal application
-            properties, to determine which in-app messages should be displayed.
+            If in-app messaging campaigns are configured and delivered, message
+            eligibility and display may depend on Firebase configuration,
+            Analytics events or properties, and SDK behavior. Information
+            processed for this purpose is subject to Google's applicable
+            privacy practices and the project's runtime configuration.
         </p>
     </section>
 
 
-    <!-- 11 -->
+    <!-- 10 -->
     <section class="card">
-        <h2>11. Third-Party Services</h2>
+        <h2>10. Third-Party Services</h2>
 
         <p>
             Shubh Calendar integrates third-party Google services and SDKs
@@ -579,8 +624,16 @@
         </ul>
 
         <p>
-            These services process information according to their respective
-            policies and terms.
+            These SDKs may process technical identifiers, usage events,
+            diagnostic information, ad-request information, messaging data,
+            and media-playback interactions as applicable to each service.
+            The app does not operate an app-specific backend for user accounts
+            or reminder records, but that does not mean the integrated services
+            operate offline or do not process information. Their processing,
+            retention, and controls are governed by their own policies and
+            settings. When a YouTube video is selected, its video identifier is
+            passed to the YouTube player integration; YouTube/Google may process
+            playback, network, device, and interaction information.
         </p>
 
         <ul>
@@ -624,30 +677,30 @@
 
     <!-- 12 -->
     <section class="card">
-        <h2>12. Children's Privacy</h2>
+        <h2>11. Children's Privacy</h2>
 
         <p>
-            Shubh Calendar is a general-audience cultural, religious, and
-            utility application. It is not directed specifically to children.
+            The app does not require user registration and does not ask users
+            to provide a name, phone number, or email address. The app's
+            intended age groups and whether it is directed to children must be
+            understood together with the target-audience and Families settings
+            declared for Shubh Calendar in Google Play Console. Those settings
+            must be kept consistent with the app's actual content and the
+            configuration of its advertising and other third-party SDKs.
         </p>
 
         <p>
-            The app does not require user registration and does not request
-            personal contact information such as a name, phone number, or
-            email address.
-        </p>
-
-        <p>
-            We do not knowingly collect personal information directly from
-            children. Third-party services integrated into the app may have
-            their own age-related requirements and privacy practices.
+            Third-party services may apply additional age-related requirements
+            and privacy practices. This policy does not replace the developer's
+            responsibility to configure the app and its Play Console audience
+            declarations appropriately.
         </p>
     </section>
 
 
-    <!-- 13 -->
+    <!-- 12 -->
     <section class="card">
-        <h2>13. Security, Retention and Deletion</h2>
+        <h2>12. Security, Retention and Deletion</h2>
 
         <h3>Security</h3>
 
@@ -657,9 +710,12 @@
         </p>
 
         <p>
-            Network communications initiated by integrated third-party
-            services use secure transport mechanisms such as HTTPS/TLS
-            where supported by those services.
+            The app relies on Android platform protections and the security
+            controls provided by its integrated third-party services. This
+            policy does not claim that every data item is encrypted at rest by
+            app-level encryption or that every network path has been
+            independently verified. Please protect any manually exported
+            backup file according to the storage location you choose.
         </p>
 
         <h3>Local Data Retention</h3>
@@ -675,10 +731,13 @@
         <h3>Externally Processed Data</h3>
 
         <p>
-            Analytics, crash reporting, performance, advertising,
-            notification, and other technical data processed by third-party
-            services is retained and handled by those services according
-            to their respective policies and retention practices.
+            Analytics, crash reporting, performance, advertising, notification,
+            in-app messaging, and other technical data processed by third-party
+            services is handled according to each provider's policies,
+            settings, and retention practices. Shubh Calendar does not control
+            those providers' independent retention periods. Local notification
+            history and other local records may have their own app-defined
+            retention behavior.
         </p>
 
         <h3>Data Deletion Requests</h3>
@@ -711,9 +770,9 @@
     </section>
 
 
-    <!-- 14 -->
+    <!-- 13 -->
     <section class="card">
-        <h2>14. Changes to This Privacy Policy</h2>
+        <h2>13. Changes to This Privacy Policy</h2>
 
         <p>
             We may update this Privacy Policy from time to time to reflect
@@ -732,9 +791,9 @@
     </section>
 
 
-    <!-- 15 -->
+    <!-- 14 -->
     <section class="card">
-        <h2>15. Contact Us</h2>
+        <h2>14. Contact Us</h2>
 
         <p>
             If you have any questions, suggestions, privacy concerns, or
